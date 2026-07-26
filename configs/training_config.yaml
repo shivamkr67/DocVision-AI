@@ -1,0 +1,50 @@
+# =============================================================================
+# DocVision-AI: Training Configuration
+# =============================================================================
+# Controls all aspects of the fine-tuning pipeline including LoRA parameters,
+# mixed-precision, gradient settings, and early stopping.
+
+training:
+  output_dir: "./models/checkpoints"
+  num_train_epochs: 10
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  lr_scheduler_type: "cosine"
+  save_strategy: "epoch"
+  evaluation_strategy: "epoch"
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_field_accuracy"
+  greater_is_better: true
+  fp16: false
+  bf16: true
+  gradient_checkpointing: true
+  dataloader_num_workers: 2
+  remove_unused_columns: false
+  report_to: "tensorboard"
+  logging_dir: "./results/tensorboard"
+  logging_steps: 10
+  seed: 42
+  data_seed: 42
+  save_total_limit: 3
+  push_to_hub: false
+  optim: "paged_adamw_8bit"
+  max_grad_norm: 1.0
+
+early_stopping:
+  enabled: true
+  patience: 3
+  min_delta: 0.001
+
+dataset_split:
+  train: 0.80
+  validation: 0.10
+  test: 0.10
+
+sft_config:
+  max_seq_length: 2048
+  dataset_text_field: "text"
+  packing: false

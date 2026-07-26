@@ -1,0 +1,22 @@
+# Experiment 1: Base Model (No LoRA) - Zero-Shot Evaluation
+# Used as the baseline reference point for all comparisons.
+
+experiment:
+  id: "exp1_base"
+  name: "Base Model - Zero-Shot"
+  description: >
+    Evaluate the unmodified Qwen2-VL-2B-Instruct in zero-shot mode.
+    No fine-tuning is applied. Serves as the performance lower bound.
+  tags: ["baseline", "zero-shot", "no-lora"]
+
+model:
+  use_lora: false
+  checkpoint_path: null
+
+training:
+  skip_training: true
+
+evaluation:
+  output_dir: "./results/exp1_base"
+  save_predictions: true
+  run_robustness: true

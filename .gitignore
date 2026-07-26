@@ -1,0 +1,128 @@
+# =============================================================================
+# DocVision-AI — .gitignore
+# =============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+.installed.cfg
+lib/
+lib64/
+.Python
+
+# Virtual Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# Distribution / Packaging
+MANIFEST
+
+# PyTest
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+nosetests.xml
+htmlcov/
+*.log
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb.bak
+
+# =============================================================================
+# Machine Learning Artifacts
+# =============================================================================
+
+# Model weights (large binaries — store on HF Hub or DVC)
+models/cache/
+models/checkpoints/*/
+models/exports/
+
+# HuggingFace cache
+~/.cache/huggingface/
+.cache/
+
+# TensorBoard logs
+results/tensorboard/
+
+# =============================================================================
+# Data
+# =============================================================================
+
+# Raw/processed data (use DVC or HF Datasets)
+data/raw/
+data/processed/
+data/synthetic/images/
+data/synthetic/labels/
+
+# Keep directory placeholders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/synthetic/.gitkeep
+!models/checkpoints/.gitkeep
+!models/exports/.gitkeep
+!results/plots/.gitkeep
+!results/tensorboard/.gitkeep
+
+# =============================================================================
+# Docker
+# =============================================================================
+*.tar
+docker-compose.override.yml
+
+# =============================================================================
+# Secrets & Environment
+# =============================================================================
+.env
+.env.local
+.env.*.local
+secrets/
+*.pem
+*.key
+
+# =============================================================================
+# OS
+# =============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini

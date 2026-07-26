@@ -1,0 +1,93 @@
+version: "3.9"
+
+services:
+  # ===========================================================================
+  # FastAPI REST API Service
+  # ===========================================================================
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: docvision-ai:latest
+    container_name: docvision_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./results:/app/results
+      - ./configs:/app/configs
+    environment:
+      - MODEL_CONFIG=configs/model_config.yaml
+      - LORA_CHECKPOINT=${LORA_CHECKPOINT:-}
+      - PYTHONPATH=/app
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    restart: unless-stopped
+    command: ["uvicorn", "src.api:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+
+  # ===========================================================================
+  # Gradio Demo Service
+  # ===========================================================================
+  demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: docvision-ai:latest
+    container_name: docvision_demo
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./configs:/app/configs
+    environment:
+      - MODEL_CONFIG=configs/model_config.yaml
+      - LORA_CHECKPOINT=${LORA_CHECKPOINT:-}
+      - PYTHONPATH=/app
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    command: ["python", "-m", "src.app", "--host", "0.0.0.0", "--port", "7860"]
+    profiles:
+      - demo
+
+  # ===========================================================================
+  # TensorBoard (training monitoring)
+  # ===========================================================================
+  tensorboard:
+    image: tensorflow/tensorflow:2.16.1
+    container_name: docvision_tensorboard
+    ports:
+      - "6006:6006"
+    volumes:
+      - ./results/tensorboard:/logs
+    command: ["tensorboard", "--logdir", "/logs", "--host", "0.0.0.0", "--port", "6006"]
+    profiles:
+      - monitoring
+
+networks:
+  default:
+    name: docvision_network
+
+volumes:
+  model_cache:
+    driver: local

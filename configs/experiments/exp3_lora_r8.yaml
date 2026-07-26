@@ -1,0 +1,27 @@
+# Experiment 3: LoRA Fine-Tuning with Rank = 8 (Default)
+# Primary experiment configuration used for the main results.
+
+experiment:
+  id: "exp3_lora_r8"
+  name: "LoRA Fine-Tuned - Rank 8 (Primary)"
+  description: >
+    Fine-tune Qwen2-VL-2B-Instruct using LoRA with rank=8, alpha=16.
+    This is the primary experimental configuration reported in the paper.
+  tags: ["lora", "rank-8", "fine-tuned", "primary"]
+
+model:
+  use_lora: true
+  lora_rank: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  checkpoint_path: null
+
+training:
+  skip_training: false
+  output_dir: "./models/checkpoints/exp3_lora_r8"
+  num_train_epochs: 10
+
+evaluation:
+  output_dir: "./results/exp3_lora_r8"
+  save_predictions: true
+  run_robustness: true

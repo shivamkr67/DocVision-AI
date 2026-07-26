@@ -1,0 +1,27 @@
+# Experiment 4: LoRA Fine-Tuning with Rank = 16
+# Tests whether higher rank captures more document structure features.
+
+experiment:
+  id: "exp4_lora_r16"
+  name: "LoRA Fine-Tuned - Rank 16"
+  description: >
+    Fine-tune Qwen2-VL-2B-Instruct using LoRA with rank=16, alpha=32.
+    Investigates diminishing returns vs. rank=8 and added trainable parameters.
+  tags: ["lora", "rank-16", "fine-tuned"]
+
+model:
+  use_lora: true
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  checkpoint_path: null
+
+training:
+  skip_training: false
+  output_dir: "./models/checkpoints/exp4_lora_r16"
+  num_train_epochs: 10
+
+evaluation:
+  output_dir: "./results/exp4_lora_r16"
+  save_predictions: true
+  run_robustness: true

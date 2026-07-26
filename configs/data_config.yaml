@@ -1,0 +1,106 @@
+# =============================================================================
+# DocVision-AI: Data Configuration
+# =============================================================================
+# Defines dataset sources, preprocessing pipeline, and augmentation strategy.
+
+dataset:
+  primary: "SROIE"
+  fallback: "CORD"
+  synthetic_fallback: true
+  synthetic_count: 300
+  data_dir: "./data"
+  raw_dir: "./data/raw"
+  processed_dir: "./data/processed"
+  synthetic_dir: "./data/synthetic"
+  cache_file: "./data/processed/dataset_cache.pkl"
+
+sroie:
+  hf_path: "darentang/sroie"
+  hf_split_train: "train"
+  hf_split_test: "test"
+
+cord:
+  hf_path: "naver-clova-ix/cord-v2"
+  hf_split_train: "train"
+  hf_split_validation: "validation"
+  hf_split_test: "test"
+
+synthetic:
+  image_width_range: [600, 1200]
+  image_height_range: [800, 1600]
+  dpi: 150
+  font_size_range: [10, 16]
+  background_color_range: [240, 255]
+  noise_level: 0.02
+  include_logos: true
+  include_watermarks: false
+  merchants_count: 50
+
+preprocessing:
+  max_image_size: 1024
+  normalize: true
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+augmentation:
+  enabled: true
+  rotation:
+    enabled: true
+    limit: 5
+    probability: 0.3
+  blur:
+    enabled: true
+    blur_limit: 3
+    probability: 0.2
+  noise:
+    enabled: true
+    var_limit: [10.0, 50.0]
+    probability: 0.2
+  brightness_contrast:
+    enabled: true
+    brightness_limit: 0.2
+    contrast_limit: 0.2
+    probability: 0.3
+  jpeg_compression:
+    enabled: true
+    quality_lower: 70
+    quality_upper: 100
+    probability: 0.2
+  perspective:
+    enabled: true
+    scale: [0.05, 0.1]
+    probability: 0.15
+
+robustness_distortions:
+  - name: "clean"
+    description: "Original image with no modifications"
+  - name: "rotated"
+    description: "Random rotation between -15 and 15 degrees"
+    params: {angle_range: [-15, 15]}
+  - name: "low_resolution"
+    description: "Downsampled to 25% of original size"
+    params: {scale: 0.25}
+  - name: "blurred"
+    description: "Gaussian blur with kernel size 7"
+    params: {kernel_size: 7, sigma: 2.0}
+  - name: "gaussian_noise"
+    description: "Additive Gaussian noise (var=500)"
+    params: {var: 500}
+  - name: "jpeg_compression"
+    description: "JPEG compression at quality 20"
+    params: {quality: 20}
+  - name: "brightness_shift"
+    description: "Brightness increased by 60%"
+    params: {factor: 0.6}
+  - name: "contrast_shift"
+    description: "Contrast reduced by 50%"
+    params: {factor: -0.5}
+  - name: "perspective_distortion"
+    description: "Projective perspective warp"
+    params: {scale: 0.15}
+  - name: "shadowed"
+    description: "Synthetic shadow overlaid on document"
+    params: {shadow_intensity: 0.5}
+  - name: "partially_occluded"
+    description: "Random rectangular region masked"
+    params: {occlusion_fraction: 0.2}

@@ -1,0 +1,61 @@
+# =============================================================================
+# DocVision-AI: Model Configuration
+# =============================================================================
+# Defines model selection, quantization, and generation parameters.
+# Supports Qwen2-VL-2B-Instruct (primary) and moondream2 (fallback).
+
+model:
+  primary: "Qwen/Qwen2-VL-2B-Instruct"
+  fallback: "vikhyatk/moondream2"
+  revision: "main"
+  trust_remote_code: true
+  cache_dir: "./models/cache"
+
+quantization:
+  enabled: true
+  bits: 4
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+  llm_int8_enable_fp32_cpu_offload: false
+
+generation:
+  max_new_tokens: 512
+  temperature: 0.1
+  do_sample: false
+  repetition_penalty: 1.1
+  pad_token_id: 0
+
+image:
+  max_pixels: 1003520   # Qwen2-VL recommended ceiling
+  min_pixels: 3136
+  image_size: 448
+  interpolation: "bicubic"
+
+lora:
+  default_rank: 8
+  default_alpha: 16
+  default_dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+extraction:
+  fields:
+    - "merchant_name"
+    - "date"
+    - "invoice_number"
+    - "total_amount"
+    - "tax_amount"
+    - "currency"
+    - "customer_name"
+    - "id_number"
+  confidence_threshold: 0.5
+  null_token: "N/A"

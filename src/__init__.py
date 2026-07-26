@@ -1,0 +1,3 @@
+"""
+DocVision-AI — Source Package
+"""

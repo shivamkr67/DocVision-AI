@@ -1,0 +1,27 @@
+# Experiment 2: LoRA Fine-Tuning with Rank = 4
+# Low-rank adaptation to measure underfitting vs. higher ranks.
+
+experiment:
+  id: "exp2_lora_r4"
+  name: "LoRA Fine-Tuned - Rank 4"
+  description: >
+    Fine-tune Qwen2-VL-2B-Instruct using LoRA with rank=4.
+    Tests whether small adapter size is sufficient for document extraction.
+  tags: ["lora", "rank-4", "fine-tuned"]
+
+model:
+  use_lora: true
+  lora_rank: 4
+  lora_alpha: 8
+  lora_dropout: 0.05
+  checkpoint_path: null
+
+training:
+  skip_training: false
+  output_dir: "./models/checkpoints/exp2_lora_r4"
+  num_train_epochs: 10
+
+evaluation:
+  output_dir: "./results/exp2_lora_r4"
+  save_predictions: true
+  run_robustness: true
